@@ -1288,6 +1288,22 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       margin-top: var(--s-4);
     }
+    .kpi-foot {
+      grid-column: 1 / 13;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: var(--s-4);
+      row-gap: var(--s-1);
+      margin-top: var(--s-2);
+    }
+    .kpi-foot .scroll-cue { margin-top: 0; margin-left: auto; }
+    .kpi-note {
+      margin: 0;
+      font-size: var(--t-micro);
+      line-height: 1.4;
+      color: var(--ink-3);
+    }
     .kpi-cell {
       padding: var(--s-4) var(--s-4) var(--s-4) 0;
       border-right: 1px solid var(--rule);
@@ -2870,6 +2886,8 @@
     }
     .exp-badges .badge-dot { width: 6px; height: 6px; }
     .exp-badges:empty { display: none; }
+    .q-lead:has(+ .exp-badges:not(:empty)) { margin-bottom: var(--s-2); padding-bottom: 0; border-bottom: 0; }
+    .q-lead + .exp-badges { margin-top: 0; margin-bottom: var(--s-4); padding-bottom: var(--s-3); border-bottom: 1px solid var(--rule); }
 
     /* Keep the age/gender badges on a single line, shrinking as needed. */
     #ageBadges {
@@ -3416,8 +3434,10 @@
               <span class="kpi-delta num" id="kpiBench3" hidden></span>
             </div>
           </div>
-
-          <p class="scroll-cue">Desplázate o pulsa J / K para recorrer las 9 secciones ↓</p>
+          <div class="kpi-foot">
+            <p class="kpi-note">Comparación versus valoraciones obtenidas en la activación de Takis cero picante en abr-may 2026</p>
+            <p class="scroll-cue">Desplázate o pulsa J / K para recorrer las 9 secciones ↓</p>
+          </div>
         </div>
       </div>
     </section>
@@ -3542,7 +3562,7 @@
                 <h2 class="headline-h2" id="h05" tabindex="-1">
                   <span class="line"><span class="line-inner">¿Qué les pareció</span></span>
                   <span class="line"><span class="line-inner">el <em>producto</em></span></span>
-                  <span class="line"><span class="line-inner">y el envase?</span></span>
+                  <span class="line"><span class="line-inner">y el empaque?</span></span>
                 </h2>
               </div>
               <div class="body-cols">
@@ -3555,15 +3575,15 @@
               <div class="q-card">
                 <h3 class="h3-sub q-title" id="qExp"></h3>
                 <div class="q-lead"><span class="q-lead-num num" id="leadExp">—</span><span class="q-lead-cap" id="leadExpCap"></span></div>
-                <div id="chartExp"></div>
                 <div class="badge-row exp-badges" id="expBadges" aria-label="Reparto por nivel de satisfacción"></div>
+                <div id="chartExp"></div>
                 <div id="capExp"></div>
               </div>
               <div class="q-card">
                 <h3 class="h3-sub q-title" id="qEnvase"></h3>
                 <div class="q-lead"><span class="q-lead-num num" id="leadEnvase">—</span><span class="q-lead-cap" id="leadEnvaseCap"></span></div>
-                <div id="chartEnvase"></div>
                 <div class="badge-row exp-badges" id="envaseBadges" aria-label="Reparto por nivel de satisfacción"></div>
+                <div id="chartEnvase"></div>
                 <div id="capEnvase"></div>
               </div>
             </div>
@@ -7809,7 +7829,7 @@
         : `${difference > 0 ? '+' : difference < 0 ? '−' : ''}${fmt(Math.abs(difference), 1)}`;
       const threshold = isPercent ? .5 : .05;
       const tone = Math.abs(difference) < threshold ? '' : difference > 0 ? ' bm-pos' : ' bm-neg';
-      return `Takis no picantes: ${isPercent ? fmt(reference, 1) + NB + '%' : fmt(reference, 1)} · <b class="bm-var${tone}">${delta}</b>`;
+      return `Takis cero picante: ${isPercent ? fmt(reference, 1) + NB + '%' : fmt(reference, 1)} · <b class="bm-var${tone}">${delta}</b>`;
     }
 
     function updateHeroAndChrome() {
